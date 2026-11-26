@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruba's Secret Universe ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ background:linear-gradient(145deg,#100d27,#29133f,#541d58);
+ color:white;font-family:'Cairo',sans-serif;
+ min-height:100vh;overflow-x:hidden;text-align:center;
+}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.star{
+ position:absolute;background:white;border-radius:50%;
+ animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{to{opacity:.15;transform:scale(.4)}}
+.heart{
+ position:fixed;bottom:-30px;pointer-events:none;
+ animation:float 7s linear forwards;z-index:1;
+}
+@keyframes float{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+.page{position:relative;z-index:2;padding:35px 18px 65px}
+.hidden{display:none!important}
+h1{
+ font-family:'Great Vibes',cursive;font-size:55px;
+ color:#ffc7e8;text-shadow:0 0 25px #ff67c8;
+}
+h2{color:#ffd0ed;margin:15px 0;font-size:24px}
+p{line-height:2}
+button{
+ border:1px solid #ffb9e5;background:linear-gradient(120deg,#e94caa,#8c4bd5);
+ color:white;padding:13px 27px;border-radius:30px;
+ font-family:'Cairo';font-weight:bold;font-size:15px;
+ cursor:pointer;box-shadow:0 0 20px #e94caa55;
+ margin:10px;transition:.3s;
+}
+button:active{transform:scale(.94)}
+.glass{
+ background:#ffffff10;border:1px solid #ffffff30;
+ border-radius:25px;padding:23px;margin:22px auto;
+ max-width:550px;backdrop-filter:blur(12px);
+ box-shadow:0 10px 40px #0003;
+}
+.heartbig{font-size:75px;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.16)}}
+.grid{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:12px;max-width:480px;margin:20px auto;
+}
+.starbox{
+ background:#ffffff12;border:1px solid #ffb9e566;
+ border-radius:18px;padding:19px 5px;font-size:27px;
+ cursor:pointer;transition:.3s;
+}
+.starbox:active{background:#e94caa55}
+.starbox small{display:block;font-size:11px;color:#ffd5ed}
+.counter{
+ display:flex;justify-content:center;gap:9px;
+ flex-wrap:wrap;margin:20px 0;
+}
+.time{
+ background:#ffffff15;border-radius:15px;
+ padding:12px;min-width:68px;
+}
+.time b{display:block;font-size:23px;color:#ffc6e7}
+.time small{font-size:11px}
+input{
+ background:#ffffff15;border:1px solid #ffc2e8;
+ padding:13px;border-radius:15px;color:white;
+ text-align:center;font-family:'Cairo';width:80%;
+ outline:none;font-size:16px;
+}
+input::placeholder{color:#e8b9d9}
+#message{font-size:17px;color:#ffe2f3;min-height:85px}
+.ring{font-size:100px;animation:pulse 2s infinite}
+.footer{font-size:12px;color:#d9b3d7;margin-top:40px}
+</style>
+</head>
+
+<body>
+<div id="stars"></div>
+
+<audio id="music" loop>
+ <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- INTRO -->
+<section class="page" id="intro">
+ <div style="margin-top:100px"></div>
+ <div class="heartbig">💗</div>
+ <h1>Ruba's Universe</h1>
+ <p style="color:#ffd8ed;margin:15px">
+ There's a whole universe waiting for you...
+ </p>
+ <div class="glass">
+  <h2>مرحبا يا أجمل رُبى ❤️</h2>
+  <p>حضّرتلك عالم صغير، بس فيه حب أكبر من كل المجرّات.</p>
+  <p>مستعدة تكتشفي شو مخبّيلك؟</p>
+ </div>
+ <button onclick="enter()">✨ Open Your Universe ✨</button>
+</section>
+
+<!-- HOME -->
+<section class="page hidden" id="home">
+ <h1>Welcome Ruba ❤️</h1>
+ <div class="heartbig">🌌</div>
+ <div class="glass">
+  <h2>إنتِ عالمي الحلو</h2>
+  <p>كل نجمة هون مخبّاية وراها كلمة إلك...</p>
+  <p>اكبسي على النجوم واكتشفي مفاجآتك ✨</p>
+ </div>
+
+ <h2>⭐ Your Secret Stars ⭐</h2>
+ <div class="grid" id="starGrid"></div>
+
+ <div class="glass">
+  <h2>Our Love Story 💞</h2>
+  <p>من 25 نيسان 2025 بلّشت أحلى حكاية بحياتي.</p>
+  <div class="counter">
+   <div class="time"><b id="days">0</b><small>Days</small></div>
+   <div class="time"><b id="hours">0</b><small>Hours</small></div>
+   <div class="time"><b id="minutes">0</b><small>Minutes</small></div>
+   <div class="time"><b id="seconds">0</b><small>Seconds</small></div>
+  </div>
+  <p>وكل يوم معك هو بداية حب جديد ❤️</p>
+ </div>
+
+ <div class="glass">
+  <h2>🔐 A Little Secret</h2>
+  <p>عندي لغز صغير إلك...</p>
+  <p>شو الكلمة اللي بتختصر كل شي بحسّه تجاهك؟</p>
+  <input id="answer" placeholder="اكتبي جوابك هون...">
+  <br>
+  <button onclick="checkAnswer()">Unlock My Secret 🔑</button>
+  <p id="result" style="margin-top:12px"></p>
+  <div id="secret" class="hidden">
+   <h2>❤️ بحبك يا رُبى ❤️</h2>
+   <p>إنتِ مش بس شخص بحبه، إنتِ الشخص اللي بدي عيش معه كل أيامي.</p>
+  </div>
+ </div>
+
+ <div class="glass">
+  <h2>One Last Surprise...</h2>
+  <p>في شي بعد ما شفتيه...</p>
+  <button onclick="showProposal()">🎁 Open Your Final Surprise</button>
+ </div>
+</section>
+
+<!-- POPUP -->
+<div id="popup" class="page hidden"
+ style="position:fixed;inset:0;background:#100b22ee;
+ z-index:10;display:flex;align-items:center;justify-content:center">
+ <div class="glass" style="width:90%">
+  <div class="heartbig" id="popIcon">💖</div>
+  <h2 id="popTitle">A little surprise</h2>
+  <p id="popText"></p>
+  <button onclick="closePopup()">رجعي  ❤️</button>
+ </div>
+</div>
+
+<!-- FINAL -->
+<section class="page hidden" id="final">
+ <div style="margin-top:55px"></div>
+ <div class="ring">💍</div>
+ <h1>My Forever Ruba</h1>
+ <div class="glass">
+  <h2>يا رُبى ❤️</h2>
+  <p style="font-size:18px">
+   لو فيني اختار من كل هالعالم،
+   رح اختارك إنتِ بكل مرة.
+  </p>
+  <p style="margin-top:15px">
+   بدي كون الشخص اللي يضحّكك وقت زعلك،
+   ويوقف حدك بكل لحظة،
+   ويضل يحبك حتى بأصغر التفاصيل.
+  </p>
+  <h2 style="margin-top:25px">Will You Be My Forever? 💍</h2>
+  <button onclick="yes()">YES ❤️</button>
+  <button onclick="yes()">FOREVER ♾️</button>
+  <div id="finalAnswer" class="hidden">
+   <div class="heartbig">🥹❤️</div>
+   <h2>إنتِ أجمل نصيب بحياتي!</h2>
+   <p>بحبك وما بتخيل حياتي بدونك يا رُبى.</p>
+  </div>
+ </div>
+ <button onclick="backHome()">↩ Back to Our Universe</button>
+</section>
+
+<div class="footer">Made with infinite love, just for Ruba ❤️</div>
+
+<script>
+const starMessages=[
+ ["🌸","أنتِ أجمل صدفة صارت بحياتي."],
+ ["💗","ضحكتك بتغيّر يومي كله."],
+ ["✨","وجودك لحاله بيكفيني."],
+ ["🦋","كل ما بفكر فيك ببتسم."],
+ ["🌙","إنتِ أحلى شي  بحياتي."],
+ ["💎","ما في حدا بالدنيا بيشبهك."],
+ ["❤️","قلبي اختارك من بين كل الناس."],
+ ["🌷","حتى التفاصيل الصغيرة فيك بحبها."],
+ ["♾️","ما بدي حب مؤقت، بدي إنتِ للأبد."],
+ ["🧸","بدي كون أمانك وراحتك."],
+ ["💌","كل رسالة منك إلها مكان بقلبي."],
+ ["👑","بالنسبة إلي إنتِ اميرتي."]
+];
+
+const grid=document.getElementById("starGrid");
+starMessages.forEach((item,i)=>{
+ let d=document.createElement("div");
+ d.className="starbox";
+ d.innerHTML=item[0]+"<small>Star "+(i+1)+"</small>";
+ d.onclick=()=>openStar(i);
+ grid.appendChild(d);
+});
+
+function enter(){
+ document.getElementById("intro").classList.add("hidden");
+ document.getElementById("home").classList.remove("hidden");
+ document.getElementById("music").play().catch(()=>{});
+}
+
+function openStar(i){
+ document.getElementById("popIcon").innerText=starMessages[i][0];
+ document.getElementById("popTitle").innerText="A Message For You ❤️";
+ document.getElementById("popText").innerText=starMessages[i][1];
+ document.getElementById("popup").classList.remove("hidden");
+}
+function closePopup(){
+ document.getElementById("popup").classList.add("hidden");
+}
+
+function checkAnswer(){
+ let a=document.getElementById("answer").value.trim().toLowerCase();
+ if(["بحبك","بحبّك","i love you","love"].includes(a)){
+  document.getElementById("result").innerText="✨ You unlocked my heart!";
+  document.getElementById("secret").classList.remove("hidden");
+ }else{
+  document.getElementById("result").innerText="جربي مرة تانية يا حلوة 😘";
+ }
+}
+
+function showProposal(){
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("final").classList.remove("hidden");
+ window.scrollTo(0,0);
+}
+function backHome(){
+ document.getElementById("final").classList.add("hidden");
+ document.getElementById("home").classList.remove("hidden");
+ window.scrollTo(0,0);
+}
+function yes(){
+ document.getElementById("finalAnswer").classList.remove("hidden");
+ confetti();
+}
+function confetti(){
+ for(let i=0;i<45;i++){
+  let e=document.createElement("div");
+  e.innerText=["❤️","💗","✨","💍","💕"][Math.floor(Math.random()*5)];
+  e.className="heart";
+  e.style.left=Math.random()*100+"vw";
+  e.style.fontSize=(15+Math.random()*25)+"px";
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),7000);
+ }
+}
+
+// Relationship counter
+function updateCounter(){
+ const start=new Date("2025-04-25T00:00:00");
+ let diff=Math.max(0,Date.now()-start.getTime());
+ document.getElementById("days").innerText=Math.floor(diff/86400000);
+ document.getElementById("hours").innerText=Math.floor(diff/3600000)%24;
+ document.getElementById("minutes").innerText=Math.floor(diff/60000)%60;
+ document.getElementById("seconds").innerText=Math.floor(diff/1000)%60;
+}
+setInterval(updateCounter,1000);
+updateCounter();
+
+// Background stars
+for(let i=0;i<85;i++){
+ let s=document.createElement("div");
+ s.className="star";
+ s.style.left=Math.random()*100+"%";
+ s.style.top=Math.random()*100+"%";
+ s.style.width=s.style.height=(1+Math.random()*3)+"px";
+ s.style.animationDelay=Math.random()*3+"s";
+ document.getElementById("stars").appendChild(s);
+}
+
+// Floating hearts
+setInterval(()=>{
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerText=["💗","💕","✨","💖"][Math.floor(Math.random()*4)];
+ h.style.left=Math.random()*100+"vw";
+ h.style.fontSize=(15+Math.random()*18)+"px";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),7000);
+},1200);
+</script>
+</body>
+</html>
